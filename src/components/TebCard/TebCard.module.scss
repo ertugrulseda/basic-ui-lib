@@ -1,0 +1,80 @@
+@use '../styles/mixins.scss' as *;
+@use '../styles/z-indexes.scss' as *;
+@use '../styles/font.scss';
+
+:root {
+  --card-padding: 24px;
+  --title-margin: 0 0 8px 0;
+  --title-padding: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: var(--card-padding);
+  border: 0.5px solid #eaeae9;
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 0 4px 0 rgba(128, 128, 128, 0.1);
+
+  &.regular {
+    --card-padding: 24px;
+  }
+  &.accordion {
+    --card-padding: 0;
+  }
+
+  &.table {
+    --card-padding: 4px;
+    --title-margin: 0;
+    --title-padding: 8px 12px;
+  }
+
+  &.customer {
+    --card-padding: 32px;
+  }
+
+  &.accordion {
+    border-top: 0.5px solid #eaeae9;
+    border-radius: 6px;
+    box-shadow: 0 0 4px 0 rgba(128, 128, 128, 0.1);
+    --title-padding: 8px 16px;
+  }
+
+  .title {
+    display: flex;
+    user-select: none;
+    color: #00492d;
+    background-color: #fff;
+    padding: var(--title-padding);
+    margin-bottom: var(--title-margin);
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+
+    @include font(Rubik, 22px, 400, 32px, 0, left);
+  }
+
+  .children {
+    display: flex;
+    overflow: unset;
+
+    &.hasDefaultOverflow {
+      overflow: auto;
+    }
+    
+    &.disableVerticalScroll {
+      overflow-y: hidden;
+    }
+
+    &.disableHorizontalScroll {
+      overflow-x: hidden;
+    }
+
+    @include font(Rubik, 17px, 400, 24px, 0.3px, left);
+    @include scrollbar(8px, #373635, #afaca8, 4px);
+  }
+
+  .actions {
+    margin-top: auto;
+  }
+} 

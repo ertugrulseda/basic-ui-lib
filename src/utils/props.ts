@@ -1,8 +1,8 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { AgGridReactProps } from 'ag-grid-react';
-import { ButtonProps } from '@mui/material/Button';
-import { Variants,CheckState } from './types';
-
+import { CardVariant,CheckState, HeaderVariant , TebComboBoxOption ,ChipVariant, InputType, keytype, ButtonType, ButtonVariant} from './types';
+import { type SvgIconProps } from '@mui/material/SvgIcon'; 
+import type { IconButtonProps } from '@mui/material';
 
 export interface TebDataGridEnterpriseProps extends AgGridReactProps {
   style?: CSSProperties;
@@ -48,12 +48,25 @@ export interface TebAutoCompleteProps<T> {
   ) => void;
 } 
 
-export interface TebButtonProps extends ButtonProps {
-	variant?: Variants,
-	label: string,
-	onClick: () => void
-	//restPropsu buraya yazmaya gerek yok
-}
+
+
+export interface TebButtonProps {
+  size: InputSize;
+  variant: ButtonVariant;
+  disabled?: boolean;
+  type: ButtonType;
+  destructive?: boolean;
+  id?: string;
+  form?: string;
+  tabIndex?: number;
+  style?: React.CSSProperties;
+  children?: string | JSX.Element | JSX.Element[];
+  shouldPropagate?: boolean;
+  shouldPrevent?: boolean;
+  onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
+  iconName?: string;
+  loading?: boolean;
+} 
 
 export interface TreeNode {
   id: string;
@@ -121,3 +134,159 @@ export interface CheckboxProps {
   state: CheckState;
   onClick: (e: React.MouseEvent) => void;
 }
+
+export interface TebRichHeaderProps {
+  primaryTitle: React.ReactNode | string;
+  secondaryTitle?: React.ReactNode | string;
+  centerSlot?: React.ReactNode | string;
+  infoLabel: React.ReactNode | string;
+  variant: HeaderVariant;
+  primaryIcon: string;
+  secondaryIcon: string;
+  onPrimaryAction: (event: React.MouseEvent<HTMLOrSVGElement>) => void;
+  onSecondaryAction: (event: React.MouseEvent<HTMLOrSVGElement>) => void;
+} 
+
+export interface IconProps extends SvgIconProps {
+  filledColor?: string;
+} 
+
+export interface TebCheckBoxProps {
+  id?: string;
+  name?: string;
+  tabIndex?: number;
+  disabled?: boolean;
+  checked?: boolean;
+  indeterminate?: boolean;
+  error?: boolean;
+  onChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  label?: string;
+  margin?: string | number;
+} 
+
+export interface TebComboBoxProps {
+  id: string;
+  name?: string;
+  value?: TebComboBoxOption;
+  tabIndex: number;
+  suffix?: React.ReactElement;
+  placeholder?: string;
+  assistiveText?: string;
+  error?: boolean;
+  disabled?: boolean;
+  width?: string | number;
+  icon?: string;
+  open: boolean;
+  size: InputSize;
+  useChips?: boolean;
+  options: TebComboBoxOption[];
+  multiple?: boolean;
+  margin?: string | number;
+  onClear?: () => void;
+  onOpen?: (visible: boolean) => void;
+  onClose?: (visible: boolean) => void;
+  onInputBlur?: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  onInputChange?: (value: TebComboBoxOption | TebComboBoxOption[]) => void;
+} 
+
+export interface TebChipProps {
+  label: string;
+  variant?: ChipVariant;
+  onDelete?: () => void;
+  onClick?: () => void;
+  size?: 'small' | 'medium';
+  id?: string;
+  tabIndex?: number;
+  editable?: boolean;
+  labelValidationRule?: RegExp;
+} 
+
+export interface TebIconButtonProps extends Omit<IconButtonProps, 'color'> {
+  id?: string;
+  tabIndex?: number;
+  icon: React.ReactElement<React.JSX.IntrinsicElements, 'svg'>;
+  onClick: (event: React.MouseEvent<HTMLButtonElement>) => void;
+  disabled?: boolean;
+  shouldPropagate?: boolean;
+  shouldPrevent?: boolean;
+  style?: React.CSSProperties;
+} 
+
+
+export interface TebInputProps {
+  id: string;
+  name?: string;
+  value: string | number;
+  type: InputType;
+  tabIndex: number;
+  mandatory?: boolean;
+  onInputChange?: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  onInputBlur?: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  onIconClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
+  onKeydown?: (value: keytype) => void;
+  suffix?: React.ReactElement;
+  placeholder?: string;
+  assistiveText?: string;
+  error?: boolean;
+  readonly?: boolean;
+  disabled?: boolean;
+  width?: string | number;
+  margin?: string | number;
+  size: InputSize;
+  icon?: string;
+  editable?: boolean;
+  maxlength?: number;
+  validation?: RegExp;
+  country?: 'TR' | 'US';
+} 
+
+export interface TebCardProps {
+  title?: string;
+  width?: string | number;
+  height?: string | number;
+  variant?: CardVariant;
+  actions?: React.ReactNode;
+  children?: React.ReactNode;
+  hasDefaultOverflow?: boolean;
+  disableVerticalScroll?: boolean;
+  disableHorizontalScroll?: boolean;
+} 
+
+// Responsive value type for t-shirt sizes and gaps
+export type ResponsiveValue<T> = {
+  xs?: T;
+  sm?: T;
+  md?: T;
+  lg?: T;
+  xl?: T;
+  xxl?: T;
+}; 
+
+export interface TebLayoutGridProps {
+  size?: number;
+  columns?: number;
+  //xs?: number;
+  sm?: number;
+  md?: number;
+  lg?: number;
+  //xl?: number;
+  //xxl?: number;
+  container?: boolean;
+  child?: boolean;
+  children: React.ReactNode;
+  spacing?: string | ResponsiveValue<string>;
+  rowSpacing?: string | ResponsiveValue<string>;
+  columnSpacing?: string | ResponsiveValue<string>;
+  alignment?: 'start' | 'center' | 'end' | 'stretch';
+  justifyContent?:
+    | 'start'
+    | 'center'
+    | 'end'
+    | 'space-between'
+    | 'space-around';
+  span?: number | ResponsiveValue<number>;
+  order?: number;
+  wrap?: 'wrap' | 'wrap-reverse';
+  className?: string;
+  style?: React.CSSProperties;
+} 

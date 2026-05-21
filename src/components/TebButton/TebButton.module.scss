@@ -1,0 +1,365 @@
+@use '../styles/mixins.scss' as *;
+@use '../styles/font.scss';
+
+// @import 'tebui-design-tokens/dist/design-tokens.css';
+:root {
+  --teb-button-font-size: 16px;
+  --teb-button-primary-color: #fff;
+  --teb-button-secondary-color: #00915a;
+  --teb-button-primary-border-color: #007f4f;
+  --teb-button-primary-background-color: #00915a;
+  --teb-button-primary-destructive-border-color: #BA2222;
+  --teb-button-primary-destructive-background-color: #d52727;
+  --teb-button-primary-destructive-disabled-border-color: #EFAEAE;
+  --teb-button-primary-destructive-disabled-background-color: #F5C9C9;
+  --teb-button-secondary-border-color: #007f4f;
+  --teb-button-secondary-background-color: #fff;
+  --teb-button-text-color: #00915A;
+  --teb-button-text-border-color: #006740;
+  --teb-button-text-background-color: #fff;
+  --teb-button-text-destructive-color: #D52727;
+  --teb-button-text-destructive-active-color: #851818;
+  --teb-button-text-destructive-hover-color: #A01D1D;
+  --teb-button-text-destructive-focus-color: #D52727;
+  --teb-button-text-destructive-border-color: #fff;
+  --teb-button-box-shadow-spread-color: #007f4f;
+  --teb-button-box-shadow-blur-color: rgba(0, 133, 83, 0.5);
+  --teb-button-primary-hover-border-color: #005b38;
+  --teb-button-primary-focus-border-color: #007f4f;
+  --teb-button-primary-active-border-color: #00492d;
+  --teb-button-primary-disabled-border-color: #9FD6C1;
+  --teb-button-primary-hover-background-color: #006d43;
+  --teb-button-primary-focus-background-color: #008452;
+  --teb-button-primary-active-background-color: #005b38;
+  --teb-button-primary-disabled-background-color: #BFE3D6;
+  --teb-button-secondary-hover-color: #006d43;
+  --teb-button-secondary-focus-color: #00915a;
+  --teb-button-secondary-active-color: #005b38;
+  --teb-button-secondary-disabled-color: #9FD6C1;
+  --teb-button-secondary-hover-border-color: #006d43;
+  --teb-button-secondary-focus-border-color: #00915a;
+  --teb-button-secondary-active-border-color: #005032;
+  --teb-button-text-hover-color: #006740;
+  --teb-button-text-focus-color: #006d43;
+  --teb-button-text-active-color: #005B38;
+  --teb-button-text-hover-border-color: #fff;
+  --teb-button-text-focus-border-color: #006d43;
+  --teb-button-text-active-border-color: #fff;
+  --teb-button-text-disabled-color: #9FD6C1;
+  --teb-button-primary-destructive-hover-border-color: #851818;
+  --teb-button-primary-destructive-focus-border-color: #c22323;
+  --teb-button-primary-destructive-active-border-color: #6B1313;
+  --teb-button-primary-destructive-hover-background-color: #A01D1D;
+  --teb-button-primary-destructive-focus-background-color: #BA2222;
+  --teb-button-primary-destructive-active-background-color: #851818;
+  --teb-button-top-padding: 12px;
+  --teb-button-spinner-color: #00915a;
+}
+
+.button {
+  display: flex;
+  border: none;
+  cursor: pointer;
+  user-select: none;
+  align-items: center;
+  padding: var(--teb-button-top-padding) 16px;
+  border-radius: 4px;
+  max-width: fit-content;
+  position: relative;
+
+  &:disabled {
+    cursor: auto;
+    pointer-events: none;
+  }
+
+  @include font(Rubik, var(--teb-button-font-size), 400, 24px, 0px, center);
+
+  &.primary,
+  &.destructive {
+    --teb-button-spinner-color: #fff;
+  }
+
+  &.primary {
+    box-shadow: inset 0 0 0 1px var(--teb-button-box-shadow-spread-color);
+    color: var(--teb-button-primary-color);
+    background-color: var(--teb-button-primary-background-color);
+    border: none;
+
+    &:hover {
+      background-color: var(--teb-button-primary-hover-background-color);
+      --teb-button-box-shadow-spread-color: var(
+        --teb-button-primary-hover-border-color
+      );
+    }
+
+    &:focus {
+      background-color: var(--teb-button-primary-focus-border-color);
+      --teb-button-box-shadow-spread-color: #fff;
+      border: none;
+      box-sizing: border-box;
+      box-shadow: none;
+
+      &::after {
+        position: absolute;
+        content: '';
+        position: absolute;
+        border: 1px solid #fff;
+        inset: 1px;
+        border-radius: 3px;
+        background-color: var(--teb-button-primary-background-color);;
+      }
+
+      .children,
+      .buttonIcon {
+        z-index: 1;
+      }
+    }
+
+    &:active {
+      outline: none;
+      background-color: var(--teb-button-primary-active-background-color);
+      --teb-button-box-shadow-spread-color: var(
+        --teb-button-primary-active-border-color
+      );
+
+      &::after {
+        content: '';
+        position: absolute;
+        border: none;
+        inset: unset;
+      }
+    }
+
+    &:focus:active {
+      outline: none;
+
+      box-shadow: inset 0 0 0 1px var(--teb-button-box-shadow-spread-color);
+
+      &::after {
+        content: '';
+        position: absolute;
+        border: none;
+        inset: unset;
+      }
+    }
+
+    &:disabled {
+      background-color: var(--teb-button-primary-disabled-background-color);
+      --teb-button-box-shadow-spread-color: var(
+        --teb-button-primary-disabled-border-color
+      );
+    }
+
+    &.destructive {
+      background-color: var(--teb-button-primary-destructive-background-color);
+      --teb-button-box-shadow-spread-color: var(
+        --teb-button-primary-destructive-border-color
+      );
+
+      &:hover {
+        background-color: var(
+          --teb-button-primary-destructive-hover-background-color
+        );
+        --teb-button-box-shadow-spread-color: var(
+          --teb-button-primary-destructive-hover-border-color
+        );
+      }
+
+      &:focus {
+        background-color: var(--teb-button-primary-destructive-focus-background-color);
+        --teb-button-box-shadow-spread-color: #fff;
+        border: none;
+        box-sizing: border-box;
+        box-shadow: none;
+  
+        &::after {
+          content: '';
+          position: absolute;
+          border: 1px solid #fff;
+          inset: 1px;
+          border-radius: 3px;
+          background-color: var(--teb-button-primary-destructive-background-color);
+        }
+  
+        .children,
+        .buttonIcon {
+          z-index: 1;
+        }
+      }
+
+      &:active {
+        outline: none;
+        background-color: var(
+          --teb-button-primary-destructive-active-background-color
+        );
+        --teb-button-box-shadow-spread-color: var(
+          --teb-button-primary-destructive-active-border-color
+        );
+
+        &::after {
+          content: '';
+          position: absolute;
+          border: none;
+          inset: unset;
+        }
+      }
+
+      &:disabled {
+        background-color: var(
+          --teb-button-primary-destructive-disabled-background-color
+        );
+        --teb-button-box-shadow-spread-color: var(
+          --teb-button-primary-destructive-disabled-border-color
+        );
+      }
+    }
+  }
+
+  &.secondary {
+    border: none;
+    color: var(--teb-button-secondary-color);
+
+    box-shadow: inset 0 0 0 1px var(--teb-button-box-shadow-spread-color);
+    background-color: var(--teb-button-secondary-background-color);
+    --teb-button-box-shadow-spread-color: var(
+      --teb-button-secondary-border-color
+    );
+
+    &:hover {
+      color: var(--teb-button-secondary-hover-color);
+
+      --teb-button-box-shadow-spread-color: #006d43;
+    }
+
+    &:active,
+    &:focus:active {
+      --teb-button-box-shadow-spread-color: #005b38;
+
+      box-shadow: 0 0 0 1px var(--teb-button-box-shadow-spread-color) inset;
+      color: var(--teb-button-secondary-active-color);
+    }
+
+    &:focus {
+      --teb-button-secondary-active-color: #006d43;
+      --teb-button-box-shadow-spread-color: var(
+        --teb-button-secondary-active-color
+      );
+
+      color: var(--teb-button-secondary-active-color);
+      box-shadow:
+        0 0 0 1px var(--teb-button-box-shadow-spread-color) inset,
+        0px 0px 6px 0px rgba(0, 145, 90, 0.5) inset;
+    }
+
+    &:disabled {
+      color: var(--teb-button-secondary-disabled-color);
+      --teb-button-box-shadow-spread-color: var(
+        --teb-button-secondary-disabled-color
+      );
+    }
+  }
+
+  &.text {
+    color: var(--teb-button-text-color);
+    background-color: var(--teb-button-text-background-color);
+    --teb-button-box-shadow-spread-color: transparent;
+    --teb-button-primary-focus-border-color: transparent;
+
+    &:hover {
+      --teb-button-text-color: #006D43;
+      box-shadow: 0px 0px 0px 1px var(--teb-button-text-hover-border-color) inset;
+    }
+
+    &:focus {
+      color: var(--teb-button-text-focus-color);
+      box-shadow: 0px 0px 0px 1px var(--teb-button-text-focus-border-color) inset;
+    }
+
+    &:active,
+    &:focus:active {
+      color: var(--teb-button-text-active-color);
+      box-shadow: 0px 0px 0px 1px var(--teb-button-text-active-border-color) inset;
+    }
+
+    &:disabled {
+      color: var(--teb-button-text-disabled-color);
+    }
+
+    &.destructive {
+      color: var(--teb-button-text-destructive-color);
+
+      --teb-button-spinner-color: #D52727;
+      
+      &:hover {
+        color: var(--teb-button-text-destructive-hover-color);
+      }
+      
+      &:focus {
+        --teb-button-text-destructive-border-color: #BA2222;
+        color: var(--teb-button-text-destructive-focus-color);
+        box-shadow: inset 0 0 0 1px
+          var(--teb-button-text-destructive-border-color);
+      }
+
+      &:active {
+        color: var(--teb-button-text-destructive-active-color);
+      }
+
+      &:disabled {
+        color: var(--teb-button-text-destructive-color);
+        --teb-button-text-destructive-color: #EFAEAE;
+      }
+    }
+  }
+
+  &.small {
+    --teb-button-font-size: 12px;
+  }
+  &.medium {
+    --teb-button-font-size: 14px;
+  }
+
+  &.small {
+    --teb-button-top-padding: 4px;
+  }
+
+  &.medium {
+    --teb-button-top-padding: 8px;
+  }
+
+  &.icon {
+    padding: 8px;
+  }
+
+  &:focus {
+    outline: none;
+  }
+}
+
+.spinner {
+  width: 24px;
+  height: 24px;
+  position: relative;
+  left: 9px;
+  top: 9px;
+  transform: translate(-50%, -50%);
+}
+
+.spinner span {
+  display: block;
+  width: 24px;
+  height: 24px;
+  border: 3px solid transparent;
+  border-radius: 50%;
+  border-right-color: var(--teb-button-spinner-color);
+  animation: spinner-animation 0.8s linear infinite;
+}
+
+@keyframes spinner-animation {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+} 

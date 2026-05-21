@@ -90,3 +90,56 @@ export type {
 
 export type Variants = 'contained' | 'outlined'
 export type CheckState = "checked" | "indeterminate" | "unchecked";
+export enum HeaderVariant {
+  default = 'default',
+  shadowed = 'shadowed',
+} 
+
+export type TebComboBoxOption = {
+  id: string;
+  selected: boolean;
+  label: string;
+}; 
+
+export type ChipVariant = 'default' | 'selected'; 
+
+export enum InputType {
+  button = 'button',
+  submit = 'submit',
+  reset = 'reset',
+  text = 'text',
+  number = 'number',
+  tel = 'tel',
+  email = 'email',
+  password = 'password',
+  textarea = 'textarea',
+}
+
+export type keytype = { shiftKey: boolean; key: string };
+
+export type PhoneMaskOutput = {
+  formattedValue: string;
+  formatLength: boolean;
+  position: number;
+  code: string;
+};
+
+export enum CardVariant {
+  regular = 'regular',
+  table = 'table',
+  customer = 'customer',
+  accordion = 'accordion',
+} 
+
+export enum ButtonType {
+  button = 'button',
+  submit = 'submit',
+  reset = 'reset',
+} 
+
+export enum ButtonVariant {
+  primary = 'primary',
+  secondary = 'secondary',
+  text = 'text',
+} 
+

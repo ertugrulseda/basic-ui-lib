@@ -1,0 +1,83 @@
+@mixin font(
+  $font-family: Rubik,
+  $font-size: 14px,
+  $font-weight: 400,
+  $line-height: 24px,
+  $letter-spacing: 0.5px,
+  $text-align: left,
+  $font-color: #000000
+) {
+  font-family: $font-family;
+  font-size: $font-size;
+  font-weight: $font-weight;
+  line-height: $line-height;
+  letter-spacing: $letter-spacing;
+  text-align: $text-align;
+  color: $font-color;
+}
+
+@mixin typography(
+  $color: #006d43,
+  $font-family: Rubik,
+  $font-size: 14px,
+  $font-style: normal,
+  $font-weight: 500,
+  $line-height: 16px,
+  $font-variant-numeric: lining-nums proportional-nums,
+  $text-overflow: ellipsis
+) {
+  color: $color;
+  font-family: $font-family;
+  font-size: $font-size;
+  font-style: $font-style;
+  font-weight: $font-weight;
+  line-height: $line-height;
+  font-variant-numeric: $font-variant-numeric;
+  text-overflow: $text-overflow;
+}
+
+@mixin display(
+  $display: flex,
+  $flex-direction: row,
+  $flex-wrap: nowrap,
+  $align-content: normal,
+  $justify-content: normal,
+  $align-items: normal
+) {
+  display: $display;
+  flex-direction: $flex-direction;
+  flex-wrap: $flex-wrap;
+  align-content: $align-content;
+  justify-content: $justify-content;
+  align-items: $align-items;
+}
+
+@mixin scrollbar($size, $foreground, $background, $radius: 0) {
+  &::-webkit-scrollbar {
+    width: $size;
+    height: $size;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    border-radius: $radius;
+    background: $foreground;
+  }
+
+  &::-webkit-scrollbar-track {
+    border-radius: $radius;
+    background: $background;
+  }
+}
+
+@mixin boxShadow($strokeWidth, $color) {
+  box-shadow:
+    inset $strokeWidth 0 0 0 $color,
+    inset 0 $strokeWidth 0 0 $color,
+    inset 0 0 $strokeWidth 0 $color,
+    inset 0 0 0 $strokeWidth $color;
+}
+
+@mixin zIndex($key) {
+  z-index: map-get($zIndex, $key);
+} 
+

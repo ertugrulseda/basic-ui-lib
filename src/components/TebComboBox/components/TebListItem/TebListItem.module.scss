@@ -1,0 +1,66 @@
+@use '../../../styles/mixins.scss' as *;
+
+:root {
+  --teb-list-item-padding: 8px 16px;
+  --teb-list-item-border-top-radius: 0;
+  --teb-list-item-border-bottom-radius: 0;
+  --teb-list-item-font-size: 12px;
+  --teb-list-item-line-height: 16px;
+}
+
+.listItem {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  padding: var(--teb-list-item-padding);
+  user-select: none;
+
+  border-top-left-radius: var(--teb-list-item-border-top-radius);
+  border-top-right-radius: var(--teb-list-item-border-top-radius);
+  border-bottom-left-radius: var(--teb-list-item-border-bottom-radius);
+  border-bottom-right-radius: var(--teb-list-item-border-bottom-radius);
+
+  &.small,
+  &.medium,
+  &.large {
+    overflow: hidden;
+    color: #2d2926;
+    font-variant-numeric: lining-nums proportional-nums;
+    text-overflow: ellipsis;
+  }
+
+  &.small {
+        --teb-list-item-font-size: 12px;
+        --teb-list-item-line-height: 16px;
+  }
+
+  &.medium {
+    --teb-list-item-font-size: 14px;
+    --teb-list-item-line-height: 16px;
+  }
+
+  &.large {
+    --teb-list-item-font-size: 16px;
+    --teb-list-item-line-height: 24px;
+  }
+
+  @include font(
+    Rubik,
+    var(--teb-list-item-font-size),
+    400,
+    var(--teb-list-item-line-height),
+    0,
+    left
+  );
+
+  &:hover,
+  &:focus,
+  &:focus-visible {
+    background-color: #e6f4ef;
+    outline: none;
+  }
+
+  li {
+    list-style: none;
+  }
+} 

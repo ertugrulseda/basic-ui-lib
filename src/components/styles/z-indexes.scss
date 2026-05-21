@@ -1,0 +1,35 @@
+$layers: (
+  // background elements
+  'background': -10,     // decorative backgrounds, patterns
+  'below': -1,          // elements that should be below siblings
+  
+  // main content
+  'base': 0,
+  
+  // interactive elements
+  'card': 100,
+  'header': 100,
+  'button': 100,
+  'input': 100,
+  'checkbox': 100,
+  'switch': 100,
+  'file-uploader': 100,
+  'circular-progress': 100,
+  'alert': 100,
+  
+  // popup components
+  'combobox': 200,
+  
+  // overlay elements
+  'backdrop': 10000,
+  'drawer': 10000,
+  'dialog': 10001,
+  'dialog-content': 10002,
+);
+
+@function zIndex($layer) {
+  @if not map-has-key($layers, $layer) {
+    @warn "Layer `#{$layer}` not found in $layers map.";
+  }
+  @return map-get($layers, $layer);
+} 

@@ -1,0 +1,1 @@
+export {TebLogo} from './TebLogo';

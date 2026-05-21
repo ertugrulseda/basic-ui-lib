@@ -1,0 +1,9 @@
+$headerColor: #2d2926;
+$headerBoxShadow:
+  0px 1px 4px 0px rgba(128, 128, 128, 0.1),
+  0px 0px 8px 0px rgba(128, 128, 128, 0.1);
+
+:export {
+  headerColor: $headerColor;
+  headerBoxShadow: $headerBoxShadow;
+} 

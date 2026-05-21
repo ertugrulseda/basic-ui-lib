@@ -1,0 +1,116 @@
+@use '../styles/mixins.scss' as *;
+@use '../styles/font.scss' ;
+
+.container {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  height: 24px;
+  width: fit-content;
+  margin: var(--teb-checkbox-margin, 0);
+  
+  @include font(Rubik, 14px, 400, 24px, 0.5px, left);
+}
+
+.input {
+  display: none;
+}
+
+.checkbox {
+  width: 20px;
+  height: 20px;
+  border: 1px solid #BEBDBC;
+  border-radius: 4px;
+  margin-right: 8px;
+  position: relative;
+  background-color: #fff;
+  transition: background-color 0.3s, border-color 0.3s;
+
+  &::after {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform 0.3s;
+  }
+}
+
+.checked {
+  border-color: #33A77B;
+  background-color: #00915A;
+}
+
+:not(.indeterminate).checked:after {
+    transform: translate(-50%, -50%) scale(1);
+    border: solid white;
+    border-width: 0 1px 1px 0;
+    display: inline-block;
+    width: 5px;
+    height: 10px;
+    top: 8px;
+    transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.indeterminate {
+  border-color: #33A77B;
+  background-color: #00915A;
+}
+
+.indeterminate::after {
+  content: "";
+  width: 10px;
+  height: 2px;
+  background-color: white;
+  transform: translate(-50%, -50%);
+}
+
+.error {
+  border-color: #D52727;
+
+  &.checked,
+  &.indeterminate {
+    background-color: #D52727;
+  }
+}
+
+.disabled {
+  border-color: #EAEAE9;
+  background-color: #fff;
+  cursor: not-allowed;
+
+  +.label {
+    color: #BEBDBC;
+  }
+
+  &:not(.error):not(.checked).indeterminate {
+    &::after {
+      content: "";
+      width: 10px;
+      height: 2px;
+      background-color: black;
+      transform: translate(-50%, -50%);
+    }
+  }
+
+  &.error {
+    background-color: #D52727;
+    border-color: #d73f3f;
+
+    &.checked,
+    &.indeterminate {
+      background-color: #D52727;
+      border-color: #d73f3f;
+    }
+  }
+
+  &.checked {
+    &:not(.error) {
+      border-color: #33A77B;
+      background-color: #00915A;
+    }
+  }
+} 
+

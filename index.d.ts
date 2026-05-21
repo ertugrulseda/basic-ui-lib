@@ -16,6 +16,75 @@ import type {
   }
   export const TebDataGridEnterprise: React.ForwardRefExoticComponent<TebDataGridEnterpriseProps & React.RefAttributes<AgGridReact>>;
 
+export type {
+  // Grid core
+  GridOptions,
+  GridApi,
+  GridState,
+  GridReadyEvent,
+  // Column definitions
+  ColDef,
+  ColGroupDef,
+  ColTypeDef,
+  ColTypeDefs,
+  // Column state
+  Column,
+  ColumnGroup,
+  ColumnState,
+  ApplyColumnStateParams,
+  // Row node
+  IRowNode,
+  RowPinnedType,
+  // Events
+  CellClickedEvent,
+  CellValueChangedEvent,
+  RowClickedEvent,
+  RowDoubleClickedEvent,
+  SelectionChangedEvent,
+  FilterChangedEvent,
+  SortChangedEvent,
+  SortModelItem,
+  // Value callbacks
+  ValueGetterParams,
+  ValueSetterParams,
+  ValueFormatterParams,
+  ValueParserParams,
+  // Cell renderer / editor
+  ICellRendererParams,
+  ICellEditorParams,
+  // Cell range (enterprise)
+  CellRange,
+  CellRangeParams,
+  // Data transactions
+  RowDataTransaction,
+  RowNodeTransaction,
+  ServerSideTransaction,
+  ServerSideTransactionResult,
+  // Datasources
+  IDatasource,
+  IGetRowsParams,
+  IServerSideDatasource,
+  IServerSideGetRowsParams,
+  IServerSideGetRowsRequest,
+  // Filter types
+  IFilterParams,
+  TextFilterModel,
+  NumberFilterModel,
+  DateFilterModel,
+  // Cell editor params
+  ILargeTextEditorParams,
+  INumberCellEditorParams,
+  ISelectCellEditorParams,
+  ITextCellEditorParams,
+  // UI definitions
+  MenuItemDef,
+  SideBarDef,
+  ToolPanelDef,
+  // Export
+  CsvExportParams,
+  ExcelExportParams,
+} from 'ag-grid-community';
+
   export type Variants = 'contained' | 'outlined';
 
   export interface TebButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -101,7 +170,25 @@ export interface TebTreeViewProps {
   /** When true, shows box shadow and rounded border around the tree. Default: true */
   hasBorder?: boolean;
 }
- export const TebTreeView: React.FC<TebTreeViewProps>;
+export const TebTreeView: React.FC<TebTreeViewProps>;
+
+export enum HeaderVariant {
+    default = 'default',
+    shadowed = 'shadowed',
+  } 
+export interface TebRichHeaderProps {
+    primaryTitle: React.ReactNode | string;
+    secondaryTitle?: React.ReactNode | string;
+    centerSlot?: React.ReactNode | string;
+    infoLabel: React.ReactNode | string;
+    variant: HeaderVariant;
+    primaryIcon: string;
+    secondaryIcon: string;
+    onPrimaryAction: (event: React.MouseEvent<HTMLOrSVGElement>) => void;
+    onSecondaryAction: (event: React.MouseEvent<HTMLOrSVGElement>) => void;
+  }
+
+  export const TebRichHeader: React.FC<TebRichHeaderProps>;
 
 }
 
