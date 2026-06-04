@@ -17,75 +17,30 @@ export default {
   },
 } as ComponentMeta<typeof TebRichHeader>;
 
-export const BasicTebRichHeader: ComponentStory<typeof TebRichHeader> = (
-  args: TebRichHeaderProps,
-) => <TebRichHeader {...args} />;
-
-BasicTebRichHeader.args = {
-  primaryTitle: 'App Name',
-  secondaryTitle: 'Additional Text',
-  infoLabel: 'Kullanıcı Adı',
-  variant: HeaderVariant.default,
-  primaryIcon: 'user',
-  secondaryIcon: 'logout',
-  onPrimaryAction: () => alert('primaryAction'),
-  onSecondaryAction: () => alert('secondaryAction'),
-};
-
 export const CustomTebRichHeader: ComponentStory<typeof TebRichHeader> = (
   args: TebRichHeaderProps,
 ) => <TebRichHeader {...args} />;
 
 CustomTebRichHeader.args = {
-  primaryTitle: 'App Name',
-  secondaryTitle: (
-    <TebComboBox
-      id="teb-rich-header-storybook-combobox"
-      tabIndex={0}
-      open={false}
-      width={168}
-      size={InputSize.small}
-      value={{
-        id: 'teb-combo-opt-header-slot',
-        selected: true,
-        label: 'Additional Text',
-      }}
-      options={[
-        {
-          id: 'teb-combo-opt-header-slot',
-          selected: true,
-          label: 'Additional Text',
-        },
-      ]}
-    />
-  ),
+  primaryTitle: 'TEB',
+  secondaryTitle: 'Pusula Kosova',
+  infoLabel: 'Damla Özer',
   centerSlot: (
-    <TebInput
-      id="teb-rich-header-storybook-search-input"
-      value=""
-      tabIndex={0}
-      placeholder="Arama"
-      width={590}
-      icon="search"
-      type={InputType.button}
-      size={InputSize.medium}
-    />
-  ),
-  infoLabel: (
-    <div
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-      }}>
-      Kullanıcı Adı
-      <span>{`0555 555 55 55`}</span>
+    <div style={{ marginLeft: 'auto' }}>
+      <TebInput
+        id="teb-rich-header-storybook-search-input"
+        value=""
+        tabIndex={0}
+        placeholder="Arama"
+        width={224}
+        icon="search"
+        type={InputType.button}
+        size={InputSize.small}
+      />
     </div>
   ),
-  variant: HeaderVariant.shadowed,
-  primaryIcon: 'user',
+  variant: HeaderVariant.default,
   secondaryIcon: 'logout',
-  onPrimaryAction: () => alert('primaryAction'),
+  primaryIcon:'user',
   onSecondaryAction: () => alert('secondaryAction'),
 }; 
-

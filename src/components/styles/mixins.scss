@@ -1,24 +1,6 @@
-@mixin font(
-  $font-family: Rubik,
-  $font-size: 14px,
-  $font-weight: 400,
-  $line-height: 24px,
-  $letter-spacing: 0.5px,
-  $text-align: left,
-  $font-color: #000000
-) {
-  font-family: $font-family;
-  font-size: $font-size;
-  font-weight: $font-weight;
-  line-height: $line-height;
-  letter-spacing: $letter-spacing;
-  text-align: $text-align;
-  color: $font-color;
-}
-
 @mixin typography(
   $color: #006d43,
-  $font-family: Rubik,
+  $font-family: 'Segoe UI',
   $font-size: 14px,
   $font-style: normal,
   $font-weight: 500,
@@ -34,6 +16,33 @@
   line-height: $line-height;
   font-variant-numeric: $font-variant-numeric;
   text-overflow: $text-overflow;
+}
+
+@mixin font-segoe-ui(
+  $color: inherit,
+  $font-size: 14px,
+  $font-style: normal,
+  $font-weight: 500,
+  $line-height: 16px,
+  $letter-spacing: 0,
+  $font-variant-numeric: normal,
+  $text-overflow: ellipsis,
+  $text-align: left
+) {
+  font-family: 'Segoe UI', sans-serif;
+  color: $color;
+  font-size: $font-size;
+  font-style: $font-style;
+  font-weight: $font-weight;
+  line-height: $line-height;
+  letter-spacing: $letter-spacing;
+  font-variant-numeric: $font-variant-numeric;
+  text-overflow: $text-overflow;
+  text-align: $text-align;
+}
+
+@mixin font-rubik($weight: 400, $style: normal) {
+  font-family: 'Rubik', sans-serif;
 }
 
 @mixin display(

@@ -1,6 +1,5 @@
 @use '../styles/mixins.scss' as *;
 @use '../styles/z-indexes.scss' as *;
-@use '../styles/font.scss';
 
 :root {
   --card-padding: 24px;
@@ -51,7 +50,14 @@
     border-top-left-radius: 6px;
     border-top-right-radius: 6px;
 
-    @include font(Rubik, 22px, 400, 32px, 0, left);
+    @include font-segoe-ui(
+      $text-align: left,
+      $color: #00492d,
+      $font-size: 22px,
+      $font-weight: 400,
+      $line-height: 32px,
+      $letter-spacing: 0
+    );
   }
 
   .children {
@@ -61,7 +67,7 @@
     &.hasDefaultOverflow {
       overflow: auto;
     }
-    
+
     &.disableVerticalScroll {
       overflow-y: hidden;
     }
@@ -70,7 +76,13 @@
       overflow-x: hidden;
     }
 
-    @include font(Rubik, 17px, 400, 24px, 0.3px, left);
+    @include font-segoe-ui(
+      $text-align: left,
+      $font-size: 17px,
+      $font-weight: 400,
+      $line-height: 24px,
+      $letter-spacing: 0.3px
+    );
     @include scrollbar(8px, #373635, #afaca8, 4px);
   }
 

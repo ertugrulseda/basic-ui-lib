@@ -1,6 +1,5 @@
 @use '../styles/mixins.scss' as *;
 @use '../styles/z-indexes.scss' as *;
-@use '../styles/font.scss';
 
 :root {
   --box-shadow-color: #dfdfde;
@@ -43,13 +42,12 @@
     height: var(--teb-combobox-height);
     padding: var(--teb-combobox-padding);
 
-    @include font(
-      Rubik,
-      var(--teb-combobox-font-size),
-      var(--teb-combobox-font-weight),
-      var(--teb-combobox-line-height),
-      var(--teb-combobox-letter-spacing),
-      left
+    @include font-segoe-ui(
+      $font-size: var(--teb-combobox-font-size),
+      $font-weight: var(--teb-combobox-font-weight),
+      $line-height: var(--teb-combobox-line-height),
+      $letter-spacing: var(--teb-combobox-letter-spacing),
+      $text-align: left
     );
 
     @include boxShadow(var(--box-shadow-stroke), var(--box-shadow-color));
@@ -67,7 +65,6 @@
               color: #2d2926;
               font-variant-numeric: lining-nums proportional-nums;
               text-overflow: ellipsis;
-              font-family: Rubik;
               font-size: 14px;
               font-style: normal;
               font-weight: 400;
@@ -154,13 +151,13 @@
         z-index: 0;
         color: #2d2926;
 
-        @include font(
-          Rubik,
-          var(--teb-combobox-font-size),
-          var(--teb-combobox-font-weight),
-          var(--teb-combobox-line-height),
-          var(--teb-combobox-letter-spacing),
-          left
+        @include font-segoe-ui(
+          $font-size: var(--teb-combobox-font-size),
+          $font-weight: var(--teb-combobox-font-weight),
+          $line-height: var(--teb-combobox-line-height),
+          $letter-spacing: var(--teb-combobox-letter-spacing),
+          $text-align: left,
+          $color: #2d2926
         );
       }
 
@@ -176,13 +173,13 @@
         text-overflow: ellipsis;
         overflow: hidden;
 
-        @include font(
-          Rubik,
-          var(--teb-combobox-font-size),
-          var(--teb-combobox-font-weight),
-          var(--teb-combobox-line-height),
-          var(--teb-combobox-letter-spacing),
-          left
+        @include font-segoe-ui(
+          $font-size: var(--teb-combobox-font-size),
+          $font-weight: var(--teb-combobox-font-weight),
+          $line-height: var(--teb-combobox-line-height),
+          $letter-spacing: var(--teb-combobox-letter-spacing),
+          $text-align: left,
+          $color: #2d2926
         );
 
         &:focus + .placeholder {
@@ -245,7 +242,14 @@
     position: absolute;
     margin-top: var(--teb-input-assistive-margin-top);
 
-    @include font(Rubik, 11px, 400, 16px, unset, left);
+    @include font-segoe-ui(
+      $font-size: 11px,
+      $font-weight: 400,
+      $line-height: 16px,
+      $letter-spacing: unset,
+      $text-align: left,
+      $color: inherit
+    );
   }
 }
 

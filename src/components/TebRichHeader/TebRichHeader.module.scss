@@ -1,16 +1,16 @@
-@use '../styles/mixins.scss' as mixins;
+@use '../styles/mixins.scss' as *;
 @use '../styles/variables.scss' as variables;
-@use '../styles/font.scss';
 
 .container {
   display: flex;
   justify-content: space-between;
   position: sticky;
-  padding: 16px;
+  padding: 8px 16px;
   width: 100%;
   z-index: 0;
+  border-radius: 8px;
   box-sizing: border-box;
-  background: #ffffff;
+  background: #006d43;
 }
 
 .shadow {
@@ -21,16 +21,31 @@
   display: flex;
   align-items: center;
   color: variables.$headerColor;
+  padding: 3px 0;
 
   > * {
     &:not(:first-child) {
       margin-left: 12px;
-      font-family: 'Rubik';
+
+      @include font-segoe-ui(
+        $font-size: 18px,
+        $font-weight: 600,
+        $line-height: 22px,
+        $color: #fff
+      );
     }
   }
 
   .secondary {
     box-sizing: border-box;
+    min-width: 90px;
+
+    @include font-segoe-ui(
+      $font-size: 14px,
+      $font-weight: 400,
+      $line-height: 20px,
+      $color: #f4f4f4
+    );
   }
 
   .hr {
@@ -40,16 +55,24 @@
 
 .centerSlot {
   display: flex;
+  width: 100%;
   align-items: center;
-  justify-content: center;
 }
 
 .infoGroup {
   display: flex;
   align-items: center;
 
+  @include font-segoe-ui(
+    $font-size: 14px,
+    $font-weight: 400,
+    $line-height: 16px,
+    $color: #eaeae9
+  );
+
   .info {
-    color: #2d2926;
+    min-width: 80px;
+    margin-left: 16px;
     text-align: right;
     font-variant-numeric: lining-nums proportional-nums;
   }

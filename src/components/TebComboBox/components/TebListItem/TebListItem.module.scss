@@ -6,6 +6,8 @@
   --teb-list-item-border-bottom-radius: 0;
   --teb-list-item-font-size: 12px;
   --teb-list-item-line-height: 16px;
+  --teb-list-item-font-weight: 400;
+  --teb-list-item-letter-spacing: 0;
 }
 
 .listItem {
@@ -20,6 +22,15 @@
   border-bottom-left-radius: var(--teb-list-item-border-bottom-radius);
   border-bottom-right-radius: var(--teb-list-item-border-bottom-radius);
 
+  @include font-segoe-ui(
+    $font-size: var(--teb-list-item-font-size),
+    $font-weight: var(--teb-list-item-font-weight),
+    $line-height: var(--teb-list-item-line-height),
+    $letter-spacing: var(--teb-list-item-letter-spacing),
+    $text-align: left,
+    $color: #2d2926
+  );
+
   &.small,
   &.medium,
   &.large {
@@ -30,8 +41,8 @@
   }
 
   &.small {
-        --teb-list-item-font-size: 12px;
-        --teb-list-item-line-height: 16px;
+    --teb-list-item-font-size: 12px;
+    --teb-list-item-line-height: 16px;
   }
 
   &.medium {
@@ -44,15 +55,6 @@
     --teb-list-item-line-height: 24px;
   }
 
-  @include font(
-    Rubik,
-    var(--teb-list-item-font-size),
-    400,
-    var(--teb-list-item-line-height),
-    0,
-    left
-  );
-
   &:hover,
   &:focus,
   &:focus-visible {
@@ -64,3 +66,4 @@
     list-style: none;
   }
 } 
+

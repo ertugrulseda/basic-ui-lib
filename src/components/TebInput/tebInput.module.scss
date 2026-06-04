@@ -1,6 +1,5 @@
 @use '../styles/mixins.scss' as *;
 @use '../styles/z-indexes.scss' as *;
-@use '../styles/font.scss';
 
 :root {
   --box-shadow-color: #dfdfde;
@@ -59,13 +58,13 @@
             + .placeholder {
               color: #2d2926;
 
-              @include font(
-                Rubik,
-                var(--teb-input-placeholder-font-size),
-                400,
-                var(-teb-input-line-height),
-                0,
-                left
+              @include font-segoe-ui(
+                $color: #2d2926,
+                $line-height: var(--teb-input-line-height),
+                $font-weight: var(--teb-input-font-weight),
+                $letter-spacing: var(--teb-input-letter-spacing),
+                $font-size: var(--teb-input-placeholder-font-size),
+                $text-align: left
               );
             }
           }
@@ -110,13 +109,13 @@
 
       .inputWrapper {
         input {
-          @include font(
-            'droid-sans',
-            var(--teb-input-font-size),
-            400,
-            24px,
-            inherit,
-            inherit
+          @include font-segoe-ui(
+            $color: #2d2926,
+            $font-size: var(--teb-input-font-size),
+            $font-weight: var(--teb-input-font-weight),
+            $line-height: 24px,
+            $text-align: inherit,
+            $letter-spacing: inherit
           );
         }
       }
@@ -194,13 +193,13 @@
         z-index: 1;
         width: 100%;
 
-        @include font(
-          Rubik,
-          var(--teb-input-font-size),
-          var(--teb-input-font-weight),
-          var(--teb-input-line-height),
-          var(--teb-input-letter-spacing),
-          left
+        @include font-segoe-ui(
+          $color: #2d2926,
+          $line-height: var(--teb-input-line-height),
+          $font-weight: var(--teb-input-font-weight),
+          $letter-spacing: var(--teb-input-letter-spacing),
+          $font-size: var(--teb-input-font-size),
+          $text-align: left
         );
 
         &:focus + .placeholder {
@@ -238,7 +237,7 @@
               var(--teb-placeholder-y-axis)
             );
             font-variant-numeric: lining-nums proportional-nums;
-            font-family: Rubik;
+            font-family: 'Segoe UI', sans-serif;
             font-size: 12px;
             font-style: normal;
             font-weight: 400;
@@ -257,6 +256,13 @@
     top: var(--teb-input-height);
     margin-top: var(--teb-input-assistive-margin-top);
 
-    @include font(Rubik, 11px, 400, 16px, unset, left);
+    @include font-segoe-ui(
+      $color: #2d2926,
+      $line-height: var(--teb-input-line-height),
+      $font-weight: var(--teb-input-font-weight),
+      $letter-spacing: var(--teb-input-letter-spacing),
+      $font-size: 11px,
+      $text-align: left
+    );
   }
 } 

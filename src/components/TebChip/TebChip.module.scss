@@ -1,8 +1,9 @@
 @use '../styles/mixins.scss' as *;
-@use '../styles/font.scss';
 
 :root {
   --teb-chip-font-size: 16px;
+  --teb-chip-font-weight: 400;
+  --teb-chip-letter-spacing: 0;
   --teb-chip-line-height: 24px;
   --teb-chip-padding: 4px 12px;
 }
@@ -20,18 +21,14 @@
   user-select: none;
   max-width: 200px;
 
-  @include font(
-    'Rubik',
-    var(--teb-chip-font-size),
-    400,
-    var(--teb-chip-line-height),
-    0px,
-    center
+  @include font-segoe-ui(
+    $font-size: var(--teb-chip-font-size),
+    $font-weight: var(--teb-chip-font-weight),
+    $line-height: var(--teb-chip-line-height),
+    $letter-spacing: 0,
+    $text-align: center,
+    $color: #2d2926
   );
-
-  // &.deleteable {
-  //   cursor: pointer;
-  // }
 
   &.small {
     --teb-chip-padding: 4px 10px;

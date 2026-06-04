@@ -26,7 +26,7 @@ const TebRichHeader: FC<TebRichHeaderProps> = ({
       width={24}
       height={24}
       onClick={onClick}
-      style={{ color: '#423E3C', marginLeft: '16px' }}
+      style={{ color: '#fff', marginLeft: '16px' }}
     />
   );
 
@@ -50,8 +50,8 @@ const TebRichHeader: FC<TebRichHeaderProps> = ({
         {infoLabel && <div className={
 styles.info
 }>{infoLabel}</div>}
-        {renderIcon(primaryIcon, onPrimaryAction)}
-        {renderIcon(secondaryIcon, onSecondaryAction)}
+        {!!primaryIcon && renderIcon(primaryIcon, onPrimaryAction)}
+        {!!secondaryIcon && renderIcon(secondaryIcon, onSecondaryAction)}
       </div>
     </div>
   );
