@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { AgGridReactProps } from 'ag-grid-react';
-import { CardVariant,CheckState, HeaderVariant , TebComboBoxOption ,ChipVariant, InputType, keytype, ButtonType, ButtonVariant} from './types';
+import { CardVariant,CheckState, HeaderVariant , TebComboBoxOption ,ChipVariant, InputType, keytype, ButtonType, ButtonVariant, InputSize} from './types';
 import { type SvgIconProps } from '@mui/material/SvgIcon'; 
 import type { IconButtonProps } from '@mui/material';
 
@@ -9,7 +9,6 @@ export interface TebDataGridEnterpriseProps extends AgGridReactProps {
   [key: string]: any;
 }
 
-import {InputSize} from './types'
 import type {
   AutocompleteChangeDetails,
   AutocompleteChangeReason,
@@ -289,4 +288,50 @@ export interface TebLayoutGridProps {
   wrap?: 'wrap' | 'wrap-reverse';
   className?: string;
   style?: React.CSSProperties;
+}
+
+// MUI DatePickerProps ile aynı prop isimleri, MUI bağımlılığı yok
+export interface TebDatePickerProps {
+  // ── Değer & Etiket ──────────────────────────────────────────
+  value: Date | null;
+  label: string;
+  // ── Kontrollü açık/kapalı durum ─────────────────────────────
+  open?: boolean;
+  // ── Kısıtlamalar ────────────────────────────────────────────
+  disablePast?: boolean;
+  disableFuture?: boolean;
+  disableHighlightToday?: boolean;
+  minDate?: Date;
+  maxDate?: Date;
+  shouldDisableDate?: (day: Date) => boolean;
+  // ── Durum ───────────────────────────────────────────────────
+  disabled?: boolean;
+  readOnly?: boolean;
+  error?: boolean;
+  // ── Görünüm ─────────────────────────────────────────────────
+  size?: InputSize;
+  width?: string | number;
+  margin?: string | number;
+  clearable?: boolean;
+  tabIndex?: number;
+  assistiveText?: string;
+  // ── Olaylar (MUI DatePickerProps isimleri) ───────────────────
+  onChange: (date: Date | null) => void;
+  onOpen?: () => void;
+  onClose?: () => void;
+  onError?: (error: boolean) => void;
+}
+
+
+export interface TebRadioButtonProps {
+  id: string;
+  name?: string;
+  label: string;
+  checked?: boolean;
+  error?: boolean;
+  disabled?: boolean;
+  tabIndex?: number;
+  readonly?: boolean;
+  style?: React.CSSProperties;
+  onChange?: (value: boolean) => void;
 } 

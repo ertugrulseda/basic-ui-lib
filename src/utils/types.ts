@@ -93,6 +93,7 @@ export type CheckState = "checked" | "indeterminate" | "unchecked";
 export enum HeaderVariant {
   default = 'default',
   shadowed = 'shadowed',
+  filled = 'filled',
 } 
 
 export type TebComboBoxOption = {

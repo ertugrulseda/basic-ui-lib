@@ -17,6 +17,9 @@ const TebRichHeader: FC<TebRichHeaderProps> = ({
   onPrimaryAction,
   onSecondaryAction,
 }) => {
+  const isFilled = variant === HeaderVariant.filled;
+  const iconColor = isFilled ? '#fff' : '#2d2926';
+
   const renderIcon = (
     name: string,
     onClick: (event: React.MouseEvent<HTMLOrSVGElement>) => void,
@@ -26,7 +29,7 @@ const TebRichHeader: FC<TebRichHeaderProps> = ({
       width={24}
       height={24}
       onClick={onClick}
-      style={{ color: '#fff', marginLeft: '16px' }}
+      style={{ color: iconColor, marginLeft: '16px' }}
     />
   );
 
@@ -34,6 +37,7 @@ const TebRichHeader: FC<TebRichHeaderProps> = ({
     <div
       className={classNames(styles.container, {
         [styles.shadow]: variant === HeaderVariant.shadowed,
+        [styles.filled]: variant === HeaderVariant.filled,
       })}>
       <div className={styles.titleGroup}>
         <TebLogo />
