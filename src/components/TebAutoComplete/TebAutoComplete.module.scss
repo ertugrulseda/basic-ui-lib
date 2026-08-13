@@ -18,6 +18,12 @@
     }
   }
 
+  &.light {
+    .helperText {
+      color: #fff;
+    }
+  }
+
   .error {
     color: #d52727;
   }

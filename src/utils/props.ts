@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { AgGridReactProps } from 'ag-grid-react';
-import { CardVariant,CheckState, HeaderVariant , TebComboBoxOption ,ChipVariant, InputType, keytype, ButtonType, ButtonVariant, InputSize} from './types';
+import { CardVariant,CheckState, HeaderVariant , TebComboBoxOption ,ChipVariant, InputType, keytype, ButtonType, ButtonVariant, InputSize, AutoCompleteVariant} from './types';
 import { type SvgIconProps } from '@mui/material/SvgIcon'; 
 import type { IconButtonProps } from '@mui/material';
 
@@ -32,6 +32,7 @@ export interface TebAutoCompleteProps<T> {
   size: InputSize;
   margin?: string | number;
   noOptionsText: React.ReactNode;
+  variant?: AutoCompleteVariant;
   getOptionLabel?: (option: T) => string;
   isOptionEqualToValue?: (option: T, value: T) => boolean;
   onChange?: (
@@ -334,4 +335,59 @@ export interface TebRadioButtonProps {
   readonly?: boolean;
   style?: React.CSSProperties;
   onChange?: (value: boolean) => void;
+}
+export enum DrawerPosition {
+  left = 'left',
+  right = 'right',
+  top = 'top',
+  bottom = 'bottom',
+}
+
+export interface TebDrawerProps {
+  id?: string;
+  open?: boolean;
+  defaultOpen?: boolean;
+  position?: DrawerPosition;
+  onToggle?: (open: boolean) => void;
+  children: React.ReactNode;
+  showHandle?: boolean;
+  handle?: (toggleDrawer: () => void) => React.ReactNode;
+  width?: string;
+  height?: string;
+  style?: React.CSSProperties;
+  disablePortal?: boolean;
+  hasLayoutSpace?: boolean;
+  dismissable?: boolean;
+} 
+
+export interface TebMenuHandlerProps {
+  onClick: (toggled: boolean) => void;
+  isToggled?: boolean;
+}
+
+export enum NotificationType {
+  INFO = 'info',
+  ERROR = 'error',
+  PROMPT = 'prompt',
+  SUCCESS = 'success',
+  WARNING = 'warning',
+  TERMINATE = 'terminate',
+} 
+
+export interface TebNotificationDialogProps {
+  id?: string;
+  open?: boolean;
+  title?: string;
+  type?: NotificationType;
+  closeable?: boolean;
+  draggable?: boolean;
+  hideBackdrop?: boolean;
+  width?: string | number;
+  height?: string | number;
+  children?: string | JSX.Element | JSX.Element[];
+  primaryActionLabel?: string;
+  secondaryActionLabel?: string;
+  onPrimaryAction?: () => void;
+  onSecondaryAction?: () => void;
+  onClose?: (visible: boolean) => void;
 } 

@@ -1,7 +1,7 @@
 import React from 'react';
 import { ComponentMeta, ComponentStory } from '@storybook/react';
 import { TebAutoComplete } from '../components';
-import { InputSize } from '../utils/types';
+import { AutoCompleteVariant, InputSize } from '../utils/types';
 
 type OptionType = { label: string; value: string };
 
@@ -66,6 +66,11 @@ export default {
       control: { type: 'number', min: -1, max: 100, step: 1 },
       description: 'Tab sırası',
     },
+    variant: {
+      control: 'select',
+      options: [AutoCompleteVariant.default, AutoCompleteVariant.light],
+      description: 'Görünüm varyantı',
+    },
     onChange: { action: 'onChange' },
     onInputChange: { action: 'onInputChange' },
     getOptionLabel: { table: { disable: true } },
@@ -87,7 +92,14 @@ const sampleOptions: OptionType[] = [
 ];
 
 export const BasicAutoComplete: ComponentStory<typeof TebAutoComplete> = (args: any) => (
-  <div style={{ width: 400, padding: 24 }}>
+  <div
+    style={{
+      width: 400,
+      padding: 24,
+      background: args.variant === AutoCompleteVariant.light ? '#2d2926' : 'transparent',
+      borderRadius: 8,
+    }}
+  >
     <TebAutoComplete
       {...args}
       options={sampleOptions}
@@ -112,4 +124,5 @@ BasicAutoComplete.args = {
   size: InputSize.small,
   noOptionsText: 'Seçenek bulunamadı',
   tabIndex: 0,
+  variant: AutoCompleteVariant.default,
 };

@@ -209,6 +209,7 @@ export const TebTreeView: React.FC<TebTreeViewProps>;
 export enum HeaderVariant {
     default = 'default',
     shadowed = 'shadowed',
+    filled = 'filled',
   } 
 export interface TebRichHeaderProps {
     primaryTitle: React.ReactNode | string;
@@ -406,6 +407,52 @@ export type ResponsiveValue<T> = {
 
   export const TebLayoutGrid: React.FC<TebLayoutGridProps>;
 
+  export interface TebRadioButtonProps {
+    id: string;
+    name?: string;
+    label: string;
+    checked?: boolean;
+    error?: boolean;
+    disabled?: boolean;
+    tabIndex?: number;
+    readonly?: boolean;
+    style?: React.CSSProperties;
+    onChange?: (value: boolean) => void;
+  }
+
+  export const TebRadioButton: React.FC<TebRadioButtonProps>; 
+
+  export interface TebDatePickerProps {
+    // ── Değer & Etiket ──────────────────────────────────────────
+    value: Date | null;
+    label: string;
+    // ── Kontrollü açık/kapalı durum ─────────────────────────────
+    open?: boolean;
+    // ── Kısıtlamalar ────────────────────────────────────────────
+    disablePast?: boolean;
+    disableFuture?: boolean;
+    disableHighlightToday?: boolean;
+    minDate?: Date;
+    maxDate?: Date;
+    shouldDisableDate?: (day: Date) => boolean;
+    // ── Durum ───────────────────────────────────────────────────
+    disabled?: boolean;
+    readOnly?: boolean;
+    error?: boolean;
+    // ── Görünüm ─────────────────────────────────────────────────
+    size?: InputSize;
+    width?: string | number;
+    margin?: string | number;
+    clearable?: boolean;
+    tabIndex?: number;
+    assistiveText?: string;
+    // ── Olaylar (MUI DatePickerProps isimleri) ───────────────────
+    onChange: (date: Date | null) => void;
+    onOpen?: () => void;
+    onClose?: () => void;
+    onError?: (error: boolean) => void;
+  }
+export const TebDatePicker: React.FC<TebDatePickerProps>;
 }
 
 declare module '*.scss' {

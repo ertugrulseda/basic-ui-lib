@@ -1,4 +1,5 @@
 import React, { FC, useState, useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { Icon } from 'tebicons';
 import classNames from 'classnames';
 import styles from './TebDatePicker.module.scss';
@@ -112,12 +113,24 @@ const TebDatePicker: FC<TebDatePickerProps> = ({
   );
 
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const popupRef = useRef<HTMLDivElement>(null);
+  const [popupPos, setPopupPos] = useState<{ top: number; left: number } | null>(null);
   const today = todayStart();
 
-  // ── Dış tıklama ──────────────────────────────────────────────────────────
+  // ── Popup pozisyonu hesapla ───────────────────────────────────────────────
+  const calcPopupPos = (): { top: number; left: number } | null => {
+    if (!wrapperRef.current) return null;
+    const rect = wrapperRef.current.getBoundingClientRect();
+    return { top: rect.bottom + 6, left: rect.left };
+  };
+
+  // ── Dış tıklama — wrapper ve popup ayrı ref'ler ──────────────────────────
   useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
-      if (wrapperRef.current && !wrapperRef.current.contains(e.target as Node)) {
+      const target = e.target as Node;
+      const insideWrapper = wrapperRef.current?.contains(target) ?? false;
+      const insidePopup = popupRef.current?.contains(target) ?? false;
+      if (!insideWrapper && !insidePopup) {
         closeCalendar();
       }
     };
@@ -125,10 +138,29 @@ const TebDatePicker: FC<TebDatePickerProps> = ({
     return () => document.removeEventListener('mousedown', handleOutside);
   }, []);
 
+  // ── Scroll / resize: pozisyonu güncelle ──────────────────────────────────
+  useEffect(() => {
+    if (!isOpen) return;
+    const update = () => {
+      const pos = calcPopupPos();
+      if (pos) setPopupPos(pos);
+    };
+    window.addEventListener('scroll', update, true);
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update, true);
+      window.removeEventListener('resize', update);
+    };
+  }, [isOpen]);
+
   // ── Prop senkronizasyonu ──────────────────────────────────────────────────
   useEffect(() => {
+    if (open) {
+      const pos = calcPopupPos();
+      setPopupPos(pos);
+      setFocused(true);
+    }
     setIsOpen(open);
-    if (open) setFocused(true);
   }, [open]);
 
   useEffect(() => {
@@ -145,6 +177,8 @@ const TebDatePicker: FC<TebDatePickerProps> = ({
   // ── Takvim aç/kapat ──────────────────────────────────────────────────────
   const openCalendar = () => {
     if (disabled || readOnly) return;
+    const pos = calcPopupPos();
+    setPopupPos(pos);
     setIsOpen(true);
     setFocused(true);
     onOpen?.();
@@ -291,9 +325,15 @@ const TebDatePicker: FC<TebDatePickerProps> = ({
         </div>
       )}
 
-      {/* ── Takvim popup ── */}
-      {isOpen && (
-        <div className={styles.calendarPopup} role="dialog" aria-label="Takvim">
+      {/* ── Takvim popup — body'e portal ── */}
+      {isOpen && popupPos && createPortal(
+        <div
+          ref={popupRef}
+          className={styles.calendarPopup}
+          style={{ position: 'fixed', top: popupPos.top, left: popupPos.left }}
+          role="dialog"
+          aria-label="Takvim"
+        >
 
           {/* Başlık */}
           <div className={styles.calendarHeader}>
@@ -350,7 +390,8 @@ const TebDatePicker: FC<TebDatePickerProps> = ({
             })}
           </div>
 
-        </div>
+        </div>,
+        document.body,
       )}
     </div>
   );

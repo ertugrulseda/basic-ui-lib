@@ -1,5 +1,5 @@
 import { createTheme } from '@mui/material';
-import { InputState, InputStyle } from '../../utils';
+import { AutoCompleteVariant, InputState, InputStyle } from '../../utils';
 
 interface CustomInputStyles {
   color?: string;
@@ -15,7 +15,17 @@ interface CustomInputStyles {
 const customColorPalette = (
   disabled: boolean,
   error: boolean,
+  isLight: boolean,
 ): CustomInputStyles => {
+  if (isLight) {
+    return {
+      color: '#fff',
+      borderColor: '#fff',
+      labelColor: '#fff',
+      hoverBorderColor: '#fff',
+      hoverLabelColor: '#fff',
+    };
+  }
   if (disabled) {
     return {
       color: '#C0BFBE',
@@ -41,16 +51,25 @@ const customColorPalette = (
   };
 };
 
-export const createInputTheme = (props: InputState, styleProps: InputStyle) => {
+export const createInputTheme = (
+  props: InputState,
+  styleProps: InputStyle,
+  variant?: AutoCompleteVariant,
+) => {
   const { disabled, error } = props;
   const { width, margin, color, zIndex } = styleProps;
+  const isLight = variant === AutoCompleteVariant.light;
 
-  const styles = customColorPalette(disabled, error);
+  const styles = customColorPalette(disabled, error, isLight);
+
+  const inputColor = isLight ? '#fff' : '#2D2926';
+  const popupIconColor = isLight ? '#fff' : '#ABA9A8';
+  const labelBackground = isLight ? 'transparent' : '#fff';
 
   return createTheme({
     palette: {
       primary: {
-        main: color,
+        main: isLight ? '#fff' : color,
       },
     },
     zIndex: {
@@ -63,7 +82,7 @@ export const createInputTheme = (props: InputState, styleProps: InputStyle) => {
       MuiAutocomplete: {
         styleOverrides: {
           input: {
-            color: '#2D2926',
+            color: inputColor,
             fontSize: 14,
             fontWeight: '400',
             fontStyle: 'normal',
@@ -71,6 +90,10 @@ export const createInputTheme = (props: InputState, styleProps: InputStyle) => {
             overflow: 'hidden',
             textOverflow: 'ellipsis',
             fontVariantNumeric: 'lining-nums proportional-nums',
+            '&::placeholder': {
+              color: isLight ? 'rgba(255,255,255,0.7)' : undefined,
+              opacity: 1,
+            },
           },
           inputRoot: {
             width: `${width}${typeof width === 'number' ? 'px' : ''}`,
@@ -94,12 +117,18 @@ export const createInputTheme = (props: InputState, styleProps: InputStyle) => {
               fontSize: '12px',
             },
           },
+          noOptions: isLight
+            ? { color: '#fff' }
+            : {},
           popupIndicator: {
-            color: '#ABA9A8',
+            color: popupIconColor,
             'Mui-disabled': {
-              color: '#ABA9A8',
+              color: popupIconColor,
             },
           },
+          clearIndicator: isLight
+            ? { color: '#fff' }
+            : {},
         },
       },
       MuiInputBase: {
@@ -146,7 +175,8 @@ export const createInputTheme = (props: InputState, styleProps: InputStyle) => {
             fontFamily: 'Rubik',
             fontStyle: 'normal',
             fontWeight: 400,
-            background: '#fff',
+            background: labelBackground,
+            color: isLight ? '#fff' : undefined,
             'MuiInputLabel-root': {
               top: '2px',
             },
@@ -157,7 +187,7 @@ export const createInputTheme = (props: InputState, styleProps: InputStyle) => {
         styleOverrides: {
           root: {
             position: 'absolute',
-            top: '40px', // leave it as it is until custom autocomplete component is ready
+            top: '40px',
             margin: '4px 0 0 0',
           },
         },

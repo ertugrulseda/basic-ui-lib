@@ -15,6 +15,11 @@ export enum InputSize {
   small = 'small',
   medium = 'medium',
   large = 'large',
+}
+
+export enum AutoCompleteVariant {
+  default = 'default',
+  light = 'light',
 } 
 
 export type MuiSize = 'small' | 'medium' | undefined;

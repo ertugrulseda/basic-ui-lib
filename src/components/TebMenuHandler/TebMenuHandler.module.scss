@@ -1,0 +1,12 @@
+:root {
+  --teb-menu-handle-icon-color: #aba9ab;
+}
+
+.toggle {
+  position: relative;
+  color: var(--teb-menu-handle-icon-color);
+
+  &:active {
+    --teb-menu-handle-icon-color: #423e3c;
+  }
+} 

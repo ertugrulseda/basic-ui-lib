@@ -12,7 +12,7 @@ import {
   type AutocompleteInputChangeReason,
 } from '@mui/base/useAutocomplete/useAutocomplete';
 import styles from './TebAutoComplete.module.scss';
-import { MuiSize } from '../../utils';
+import { AutoCompleteVariant, MuiSize } from '../../utils';
 import { createInputTheme } from './autocomplete-utils';
 import classNames from 'classnames';
 import { TebAutoCompleteProps } from '../../utils/props';
@@ -44,6 +44,7 @@ const TebAutoComplete: FC<TebAutoCompleteProps<any>> = <T,>({
   helperText = '',
   placeholder = '',
   noOptionsText,
+  variant = AutoCompleteVariant.default,
   width = DEAFULT_WIDTH,
   margin = DEAFULT_MARGIN,
   zIndex = DEFAULT_Z_INDEX,
@@ -53,6 +54,7 @@ const TebAutoComplete: FC<TebAutoCompleteProps<any>> = <T,>({
   getOptionLabel,
   isOptionEqualToValue,
 }: TebAutoCompleteProps<T>) => {
+  const isLight = variant === AutoCompleteVariant.light;
   const [val, setVal] = useState(value);
   const [inputVal, setInputVal] = useState(inputValue);
 
@@ -87,19 +89,31 @@ const TebAutoComplete: FC<TebAutoCompleteProps<any>> = <T,>({
       zIndex,
       margin,
     },
+    variant,
   );
 
   const helperTextClasses = classNames(styles.helperTextContainer, {
     [styles.disabled]: disabled,
     [styles.error]: error,
+    [styles.light]: isLight,
   });
 
   const popupIcon = (
-    <Icon name="down" width={POPUP_ICON_SIZE} height={POPUP_ICON_SIZE} />
+    <Icon
+      name="down"
+      width={POPUP_ICON_SIZE}
+      height={POPUP_ICON_SIZE}
+      style={{ color: isLight ? '#fff' : undefined }}
+    />
   );
 
   const clearIcon = (
-    <Icon name="close" width={CLEAR_ICON_SIZE} height={CLEAR_ICON_SIZE} />
+    <Icon
+      name="close"
+      width={CLEAR_ICON_SIZE}
+      height={CLEAR_ICON_SIZE}
+      style={{ color: isLight ? '#fff' : undefined }}
+    />
   );
 
   const helperContainer = helperText ? (
@@ -111,7 +125,9 @@ const TebAutoComplete: FC<TebAutoCompleteProps<any>> = <T,>({
         style={{
           marginRight: HELPER_ICON_DEFAULT_MARGIN,
           padding: HELPER_ICON_DEAFULT_PADDING,
-          color: disabled
+          color: isLight
+            ? '#fff'
+            : disabled
             ? HELPER_ICON_DISABLED_COLOR
             : HELPER_ICON_DEFAULT_COLOR,
         }}
