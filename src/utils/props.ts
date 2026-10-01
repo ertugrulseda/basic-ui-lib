@@ -1,6 +1,8 @@
 import type { CSSProperties, ReactNode } from 'react';
 import type { AgGridReactProps } from 'ag-grid-react';
-import { CardVariant,CheckState, HeaderVariant , TebComboBoxOption ,ChipVariant, InputType, keytype, ButtonType, ButtonVariant, InputSize, AutoCompleteVariant} from './types';
+import { CardVariant,CheckState, HeaderVariant , TebComboBoxOption ,
+  ChipVariant, InputType, keytype, ButtonType, ButtonVariant, InputSize,
+   AutoCompleteVariant,NumericType,CurrencyType,NumericVariant} from './types';
 import { type SvgIconProps } from '@mui/material/SvgIcon'; 
 import type { IconButtonProps } from '@mui/material';
 
@@ -390,4 +392,49 @@ export interface TebNotificationDialogProps {
   onPrimaryAction?: () => void;
   onSecondaryAction?: () => void;
   onClose?: (visible: boolean) => void;
+} 
+
+export interface CurrencySuffixProps {
+  id?: string;
+  size: InputSize;
+  type: NumericType;
+  fixedCurrency?: boolean;
+  defaultCurrency?: CurrencyType;
+  disabled?: boolean;
+} 
+
+// Props için tip tanımı
+export interface TebNumericProps {
+  id: string;
+  tabIndex: number;
+  header?: string;
+  numericType: NumericType;
+  precision: number;
+  value?: number; // value artık number olarak alınacak
+  maxLength: number;
+  width?: string | number;
+  margin?: string | number;
+  onLeave?: (value: number | undefined) => void;
+  error?: boolean;
+  helperText?: string;
+  size: InputSize;
+  disabled?: boolean;
+  style?: React.CSSProperties;
+  variant: NumericVariant;
+  isBackGroundTransparent?: boolean;
+  hasDot?: boolean;
+  onKeyDown?: (value: keytype) => void;
+  fixedCurrency?: boolean;
+  defaultCurrency?: CurrencyType;
+} 
+
+export interface TebNumericHandles {
+  clear: () => void;
+} 
+
+export interface AskLunaProps {
+  id: string;
+  token: string;
+  environment: 'prod' | 'test' | 'development';
+  location?: 'HEADER' | 'FOOTER';
 } 
