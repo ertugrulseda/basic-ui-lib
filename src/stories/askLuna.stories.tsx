@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { type ComponentMeta, type ComponentStory } from '@storybook/react';
-import AskLuna from '../components/AskLuna';
-import { TebDataGridEnterprise, TebInput, TebAutoComplete, TebRichHeader } from '../components';
+import { AskLuna, TebDataGridEnterprise, TebInput, TebAutoComplete, TebRichHeader } from '../components';
 import { InputSize, InputType, AutoCompleteVariant, HeaderVariant } from '../utils/types';
 
 export default {
@@ -20,7 +19,19 @@ export default {
 import { AskLuna } from 'tebuidesign';
 
 export default function AskLunaDemo() {
-  return <AskLuna id="ask-luna" token="my-token" environment="test" location="HEADER" />
+  return (
+    <TebRichHeader
+      primaryTitle="TEB"
+      secondaryTitle="Pusula Türkiye"
+      infoLabel="Damla Özer"
+      variant={HeaderVariant.filled}
+      primaryIcon="user"
+      secondaryIcon="logout"
+      centerSlot={<div style={{ marginLeft: 'auto' }}><AskLuna id="ask-luna" token="my-token" environment="test" location="HEADER" /></div>}
+      onPrimaryAction={() => {}}
+      onSecondaryAction={() => {}}
+    />
+  );
 }`,
       },
     },

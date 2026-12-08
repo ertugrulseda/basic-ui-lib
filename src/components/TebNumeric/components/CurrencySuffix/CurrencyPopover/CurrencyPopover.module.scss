@@ -1,0 +1,34 @@
+.popover {
+  position: relative;
+  width: fit-content;
+  height: auto;
+  border-radius: 4px;
+  background-color: #fafafa;
+
+  &.hasDimShadow {
+    box-shadow:
+      0 0.5px 2px 0 rgba(128, 128, 128, 0.1),
+      0 0 8px 0 rgba(128, 128, 128, 0.1);
+
+    fill: var(--Grayscale-gray-00, #fff);
+    stroke-width: 0.5px;
+    stroke: var(--border-color-light, #eaeae9);
+  }
+
+  &.hasShadow {
+    filter: drop-shadow(
+        0 var(--Level-5-Shadow-2-y-axis, 0) var(--Level-3-Shadow-2-blur, 8px)
+          var(--Level-5-Shadow-2-shadow-color, rgba(128, 128, 128, 0.1))
+      )
+      drop-shadow(
+        0 var(--Level-5-Shadow-1-y-axis, 4px) var(--Level-5-Shadow-1-blur, 16px)
+          var(--Level-5-Shadow-2-shadow-color, rgba(128, 128, 128, 0.1))
+      );
+  }
+
+  &.withCaret {
+    position: relative;
+  }
+} 
+
+

@@ -15,5 +15,8 @@ export {default as TebRadioButton} from './TebRadioButton'
 export {default as TebMenuHandler} from './TebMenuHandler'
 export {default as TebDrawer} from './TebDrawer'
 export {default as TebNotificationDialog} from './TebNotificationDialog'
+export {default as TebNumeric} from './TebNumeric'
+export {default as AskLuna} from './AskLuna'
+
 
 

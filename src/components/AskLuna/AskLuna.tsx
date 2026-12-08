@@ -88,6 +88,16 @@ const buildPageSummary = (): string => {
 };
 
 const AskLuna: FC<AskLunaProps> = ({ id, token, environment, location = 'HEADER' }: AskLunaProps) => {
+  if (!id?.trim()) {
+    throw new Error('[AskLuna] "id" prop zorunludur ve boş bırakılamaz.');
+  }
+  if (!token?.trim()) {
+    throw new Error('[AskLuna] "token" prop zorunludur ve boş bırakılamaz.');
+  }
+  if (!environment?.trim()) {
+    throw new Error('[AskLuna] "environment" prop zorunludur ve boş bırakılamaz.');
+  }
+
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>): void => {
     e.stopPropagation();
     const summary = buildPageSummary();
@@ -95,8 +105,8 @@ const AskLuna: FC<AskLunaProps> = ({ id, token, environment, location = 'HEADER'
 
     const env = environment;
     const url = env === 'prod'
-      ? 'https://maya-prod.int.teb.com.tr'
-      : 'https://maya-test.int.teb.com.tr';
+      ? 'https://chatgpt.com/'
+      : 'https://chatlyai.app/';
     window.open(url, '_blank');
   };
 

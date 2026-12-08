@@ -149,3 +149,50 @@ export enum ButtonVariant {
   text = 'text',
 } 
 
+export enum CurrencyType {
+  TL = '₺',
+  USD = '$',
+  EUR = '€',
+  GBP = '£',
+} 
+
+export enum NumericType {
+  PC_ORAN = 'PC_ORAN',
+  PC_FAIZ_ORAN = 'PC_FAIZ_ORAN',
+  PC_KUR = 'PC_KUR',
+  PC_PARITE = 'PC_PARITE',
+  PC_TUTAR_BUYUK = 'PC_TUTAR_BUYUK',
+  PC_TUTAR = 'PC_TUTAR',
+  OTHER = 'OTHER',
+} 
+
+export enum EXCEPTKEYSFORTEBNUMERIC {
+  Digit0 = '0',
+  Digit1 = '1',
+  Digit2 = '2',
+  Digit3 = '3',
+  Digit4 = '4',
+  Digit5 = '5',
+  Digit6 = '6',
+  Digit7 = '7',
+  Digit8 = '8',
+  Digit9 = '9',
+  Dot = '.',
+  Comma = ',',
+  Backspace = 'Backspace',
+  Delete = 'Delete',
+  ArrowRight = 'ArrowRight',
+  ArrowLeft = 'ArrowLeft',
+  Tab = 'Tab',
+} 
+
+export type CountryDetail = { code: string; format: string };
+
+export type CountryDetails = {
+  [key: string]: CountryDetail;
+}; 
+
+export enum NumericVariant {
+  default = 'default',
+  standart = 'standart',
+} 

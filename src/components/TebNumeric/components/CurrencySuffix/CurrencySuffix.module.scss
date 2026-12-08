@@ -1,0 +1,145 @@
+@use '../../../styles/mixins.scss' as *;
+
+.currencySuffix {
+  display: flex;
+  align-items: center;
+  position: relative;
+  gap: 4px;
+  left: -1px;
+  padding: var(--teb-numeric-suffix-padding);
+
+  user-select: none;
+  pointer-events: var(--teb-numeric-currency-suffix-pointer-events);
+
+  color: #aba9a8;
+  background-color: #f7f7f7;
+  border-left: 1px solid #eaeae9;
+  border-radius: 0 3px 3px 0;
+
+  .currencyFigure {
+    width: var(--teb-numeric-suffix-currency-width);
+    height: var(--teb-numeric-suffix-currency-height);
+  }
+
+  &.small {
+    --teb-numeric-suffix-padding: 7px;
+    --teb-numeric-suffix-currency-width: 16px;
+    --teb-numeric-suffix-currency-height: 16px;
+
+    @include font-segoe-ui(
+      $font-size: 12px,
+      $font-weight: 400,
+      $line-height: 16px,
+      $font-variant-numeric: lining-nums proportional-nums,
+      $text-align: center
+    );
+  }
+
+  &.medium {
+    --teb-numeric-suffix-padding: 11px;
+    --teb-numeric-suffix-currency-width: 16px;
+    --teb-numeric-suffix-currency-height: 16px;
+
+    text-align: center;
+    font-variant-numeric: lining-nums proportional-nums;
+    text-overflow: ellipsis;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 16px;
+  }
+
+  &.large {
+    --teb-numeric-suffix-padding: 11px;
+    --teb-numeric-suffix-currency-width: 24px;
+    --teb-numeric-suffix-currency-height: 24px;
+
+    text-align: center;
+    font-variant-numeric: lining-nums proportional-nums;
+    text-overflow: ellipsis;
+    font-family: 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+  }
+
+  &:hover {
+    color: #00915a;
+    border-color: #bfe3d6;
+    background-color: #dff1ea;
+  }
+
+  &.disabled {
+    pointer-events: none;
+    background-color: #f5f5f5;
+    color: #999;
+    border-color: #e0e0e0;
+    cursor: not-allowed;
+
+    &:hover {
+      color: #999;
+      border-color: #e0e0e0;
+      background-color: #f5f5f5;
+    }
+  }
+
+  &.medium,
+  &.large {
+    --teb-numeric-suffix-padding: 11px;
+  }
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+  background-color: #fafafa;
+  border-radius: 6px;
+  box-shadow:
+    0 0.5px var(--blur-level-1, 2px) 0
+      var(--shadow-color, rgba(128, 128, 128, 0.1)),
+    0 var(--y-axis-level-0, 0) 8px 0
+      var(--shadow-color, rgba(128, 128, 128, 0.1));
+
+  .item {
+    user-select: none;
+    width: var(--teb-numeric-currency-item-width);
+    height: var(--teb-numeric-currency-item-height);
+    padding: var(--teb-numeric-currency-padding);
+
+    &:hover,
+    &:focus {
+      background-color: #dff1ea;
+    }
+
+    &.small {
+      --teb-numeric-currency-item-width: 24px;
+      --teb-numeric-currency-item-height: 16px;
+      --teb-numeric-currency-padding: 8px 12px;
+    }
+    &.medium {
+      --teb-numeric-currency-item-width: 28px;
+      --teb-numeric-currency-item-height: 16px;
+      --teb-numeric-currency-padding: 12px 16px;
+    }
+    &.large {
+      --teb-numeric-currency-item-width: 36px;
+      --teb-numeric-currency-item-height: 24x;
+      --teb-numeric-currency-padding: 12px 16px;
+    }
+  }
+
+  li {
+    &:first-of-type {
+      border-top-left-radius: 6px;
+      border-top-right-radius: 6px;
+    }
+    &:last-of-type {
+      border-bottom-left-radius: 6px;
+      border-bottom-right-radius: 6px;
+    }
+  }
+} 
+
